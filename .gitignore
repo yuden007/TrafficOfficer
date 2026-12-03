@@ -16,3 +16,6 @@ htmlcov/
 # Local environment files
 .env
 .env.*
+
+# Locally generated CA certificates and keys
+/ca/

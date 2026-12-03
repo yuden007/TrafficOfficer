@@ -32,15 +32,15 @@ the environment is active.
 
 ### 3. Start Traffic Officer
 
-In PowerShell, change to the folder containing `proxy.py`, then run:
+In PowerShell, change to the project folder, then run:
 
 ```powershell
-python .\proxy.py
+python .\http_proxy.py
 ```
 
 Keep this terminal open while you use the inspector. It starts:
 
-- HTTP proxy: `127.0.0.1:8080`
+- HTTP/HTTPS passthrough proxy: `127.0.0.1:8080`
 - Dashboard: [http://127.0.0.1:8001](http://127.0.0.1:8001)
 
 Press **Ctrl+C** in the terminal to stop it.
@@ -93,17 +93,28 @@ check Firefox's proxy and localhost bypass settings.
 
 ## Ports and binding
 
-Default ports and bind addresses can be changed with `--proxy-host`,
+Default ports and bind addresses can be changed for `http_proxy.py` with `--proxy-host`,
 `--proxy-port`, `--dashboard-host`, and `--dashboard-port`. For example:
 
 ```powershell
-py -3 proxy.py --proxy-port 8081 --dashboard-port 8002
+py -3 http_proxy.py --proxy-port 8081 --dashboard-port 8001
 ```
 
 Both services bind to loopback by default. Keep them there unless you
 intentionally need other machines to access them.
 
 ## HTTPS and privacy
+
+To run a dedicated HTTPS tunnel proxy separately:
+
+```powershell
+python .\https_proxy.py
+```
+
+It listens for `CONNECT` requests on `127.0.0.1:8080` and exposes a tunnel
+dashboard at [http://127.0.0.1:8002](http://127.0.0.1:8002). Configure a
+client's HTTPS proxy to that host and port; the listener uses plain HTTP for
+the proxy protocol and forwards the inner TLS stream unchanged.
 
 - HTTPS is passed through as an encrypted `CONNECT` tunnel. This tool does not
   decrypt HTTPS, install certificates, or display the encrypted inner request
